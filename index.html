@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{color-scheme:light}html,body{margin:0;padding:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>安博盒子著作權侵權案件關係網</title>
+<style>
+  :root{
+    --surface:#f2f3f7;
+    --surface-raised:#ffffff;
+    --ink:#1c2233;
+    --ink-secondary:#4b5163;
+    --ink-muted:#7a8094;
+    --line:#d7d9e3;
+    --accent:#3c53a0;
+    --accent-soft:#e4e8f7;
+    --hue-copyright:#3c53a0;
+    --hue-civil:#6a5a9e;
+    --hue-corp:#2f8f8a;
+    --status-good:#2f8f6d;
+    --status-good-soft:#e2f3ec;
+    --status-bad:#b8463d;
+    --status-bad-soft:#f8e7e5;
+    --status-mixed:#b9812a;
+    --status-mixed-soft:#f6ecda;
+    --evidence-strong:#2f8f6d;
+    --evidence-weak:#b8463d;
+    --law-trigger:#3c53a0;
+    --law-alt:#b9812a;
+    --law-absorb:#7c5cae;
+    --law-lex:#2f8f8a;
+    --law-bridge:#b8463d;
+    --party:#8a6a3c;
+    --party-link:#a88752;
+    --plaintiff:#2f6a8f;
+    --plaintiff-link:#4d8fb8;
+    --canvas-bg:#eceef4;
+    --canvas-grid:#dcdfeb;
+    --focus:#3c53a0;
+    --radius:10px;
+  }
+  :root[data-theme="dark"]{
+    --surface:#14161d;
+    --surface-raised:#1c1f29;
+    --ink:#e7e8ee;
+    --ink-secondary:#b6b9c8;
+    --ink-muted:#82869c;
+    --line:#2c2f3d;
+    --accent:#8ea0e8;
+    --accent-soft:#232a47;
+    --hue-copyright:#8ea0e8;
+    --hue-civil:#b1a0e0;
+    --hue-corp:#6bc9c1;
+    --status-good:#5cbd93;
+    --status-good-soft:#173226;
+    --status-bad:#e08076;
+    --status-bad-soft:#3a1f1c;
+    --status-mixed:#e0b25f;
+    --status-mixed-soft:#3a2f16;
+    --evidence-strong:#5cbd93;
+    --evidence-weak:#e08076;
+    --canvas-bg:#181a22;
+    --canvas-grid:#23252f;
+    --focus:#8ea0e8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --surface:#14161d;
+      --surface-raised:#1c1f29;
+      --ink:#e7e8ee;
+      --ink-secondary:#b6b9c8;
+      --ink-muted:#82869c;
+      --line:#2c2f3d;
+      --accent:#8ea0e8;
+      --accent-soft:#232a47;
+      --hue-copyright:#8ea0e8;
+      --hue-civil:#b1a0e0;
+      --hue-corp:#6bc9c1;
+      --status-good:#5cbd93;
+      --status-good-soft:#173226;
+      --status-bad:#e08076;
+      --status-bad-soft:#3a1f1c;
+      --status-mixed:#e0b25f;
+      --status-mixed-soft:#3a2f16;
+      --evidence-strong:#5cbd93;
+      --evidence-weak:#e08076;
+      --law-trigger:#8ea0e8;
+      --law-alt:#e0b25f;
+      --law-absorb:#b9a0e0;
+      --law-lex:#6bc9c1;
+      --law-bridge:#e08076;
+      --party:#cba86e;
+      --party-link:#a8875c;
+      --plaintiff:#7ab8d9;
+      --plaintiff-link:#5c9bbd;
+      --canvas-bg:#181a22;
+      --canvas-grid:#23252f;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;background:var(--surface);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    overflow:hidden;}
+  body{display:flex;flex-direction:column;height:100vh;}
+
+  header{flex:0 0 auto;display:flex;align-items:baseline;gap:14px;padding:14px 20px 10px;
+    border-bottom:1px solid var(--line);background:var(--surface-raised);flex-wrap:wrap;}
+  header h1{font-size:19px;font-weight:700;letter-spacing:.02em;margin:0;color:var(--ink);}
+  header .sub{font-size:12.5px;color:var(--ink-muted);}
+  header .count{margin-left:auto;font-size:12px;color:var(--ink-secondary);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+  .app{flex:1 1 auto;display:flex;min-height:0;}
+
+  aside{width:272px;flex:0 0 272px;border-right:1px solid var(--line);background:var(--surface-raised);
+    padding:14px 14px 20px;overflow-y:auto;}
+  aside h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-muted);
+    margin:16px 0 8px;font-weight:600;}
+  aside h2:first-child{margin-top:0;}
+
+  .search input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);color:var(--ink);font-size:13px;}
+  .search input:focus{outline:2px solid var(--focus);outline-offset:1px;}
+  .search-hint{font-size:11px;color:var(--ink-muted);margin-top:4px;}
+
+  .legend-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);
+    padding:3px 0;}
+  .swatch{width:11px;height:11px;border-radius:50%;flex:0 0 auto;}
+  .swatch.sq{border-radius:3px;}
+  .legend-note{font-size:11px;color:var(--ink-muted);line-height:1.5;margin-top:2px;}
+
+  .filters label{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-secondary);
+    padding:4px 0;cursor:pointer;}
+  .filters input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px;}
+
+  .fam-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 8px;
+    border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-secondary);
+    cursor:pointer;margin:3px 4px 0 0;}
+  .fam-chip .dot{width:8px;height:8px;border-radius:50%;}
+  .fam-chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);}
+  .fam-wrap{display:flex;flex-wrap:wrap;}
+
+  main{flex:1 1 auto;position:relative;min-width:0;}
+  canvas{display:block;width:100%;height:100%;background:var(--canvas-bg);cursor:grab;}
+  canvas.dragging{cursor:grabbing;}
+
+  .tooltip{position:absolute;pointer-events:none;background:var(--surface-raised);border:1px solid var(--line);
+    border-radius:8px;padding:7px 10px;font-size:12px;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.14);
+    max-width:260px;line-height:1.5;z-index:20;display:none;}
+  .tooltip .tt-title{font-weight:700;margin-bottom:2px;}
+  .tooltip .tt-meta{color:var(--ink-muted);font-size:11px;}
+
+  .zoom-ctrl{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;z-index:15;}
+  .zoom-ctrl button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);
+    background:var(--surface-raised);color:var(--ink);font-size:16px;cursor:pointer;line-height:1;}
+  .zoom-ctrl button:hover{background:var(--accent-soft);}
+
+  .panel{position:absolute;top:0;right:0;height:100%;width:380px;max-width:88vw;background:var(--surface-raised);
+    border-left:1px solid var(--line);box-shadow:-10px 0 24px rgba(0,0,0,.08);transform:translateX(100%);
+    transition:transform .22s ease;overflow-y:auto;padding:20px 20px 32px;z-index:25;}
+  .panel.open{transform:translateX(0);}
+  .panel-close{position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink-secondary);cursor:pointer;font-size:14px;}
+  .panel-close:hover{background:var(--accent-soft);}
+  .p-kicker{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 4px;}
+  .p-title{font-size:17px;font-weight:700;margin:0 0 4px;line-height:1.35;padding-right:30px;}
+  .p-meta{font-size:12.5px;color:var(--ink-secondary);margin-bottom:10px;}
+  .p-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:14px;}
+  .p-badge.good{background:var(--status-good-soft);color:var(--status-good);}
+  .p-badge.bad{background:var(--status-bad-soft);color:var(--status-bad);}
+  .p-badge.mixed{background:var(--status-mixed-soft);color:var(--status-mixed);}
+  .p-section{margin-top:16px;}
+  .p-section h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);
+    margin:0 0 6px;font-weight:700;}
+  .p-body{font-size:13.5px;line-height:1.75;color:var(--ink);}
+  .ev-list{list-style:none;margin:0;padding:0;}
+  .ev-list li{display:flex;gap:8px;padding:6px 0;font-size:13px;line-height:1.5;border-bottom:1px dashed var(--line);}
+  .ev-list li:last-child{border-bottom:none;}
+  .ev-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:5px;}
+  .ev-dot.strong{background:var(--evidence-strong);}
+  .ev-dot.weak{background:var(--evidence-weak);}
+  .law-list{display:flex;flex-wrap:wrap;gap:6px;}
+  .law-chip{font-size:11.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    color:var(--ink-secondary);background:var(--surface);cursor:pointer;}
+  .law-chip:hover{border-color:var(--accent);color:var(--ink);}
+  .p-link{display:inline-flex;align-items:center;gap:5px;margin-top:16px;font-size:12.5px;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid transparent;}
+  .p-link:hover{border-color:var(--accent);}
+  .p-cases{display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+  .p-case-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);
+    padding:6px 8px;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:var(--surface);}
+  .p-case-row:hover{border-color:var(--accent);}
+  .p-case-row .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;}
+
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+</style>
+
+<header>
+  <h1>安博盒子著作權侵權案件關係網</h1>
+  <span class="sub">22 篇判決全文（涵蓋24個案號）· 20 項法條爭點（含 27 條法條體系關聯） · 20 項關鍵證據優劣點 · 13 組被告方 · 4 組原告方</span>
+  <span class="count" id="hdrCount"></span>
+</header>
+
+<div class="app">
+  <aside>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="搜尋案號，例如 83、EVPAD、王志遠…" autocomplete="off" />
+      <div class="search-hint">Enter 定位到第一筆符合的節點</div>
+    </div>
+
+    <h2>節點類型</h2>
+    <div class="filters">
+      <label><input type="checkbox" id="fCase" checked /> 案件（24）</label>
+      <label><input type="checkbox" id="fLaw" checked /> 引用法條（20）</label>
+      <label><input type="checkbox" id="fEvidence" checked /> 關鍵證據優劣點（20）</label>
+      <label><input type="checkbox" id="fLawLink" checked /> 法條彼此關聯（27）</label>
+      <label><input type="checkbox" id="fParty" checked /> 被告方（13）</label>
+      <label><input type="checkbox" id="fPlaintiff" checked /> 原告方（4）</label>
+    </div>
+
+    <h2>案件結果（案件節點配色）</h2>
+    <div class="legend-row"><span class="swatch" style="background:var(--status-good)"></span> 電視台／檢方獲支持（勝訴・有罪）</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--status-bad)"></span> 電視台／檢方未獲支持（敗訴・無罪部分）</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--status-mixed)"></span> 部分支持（一部勝訴・部分無罪・駁回上訴維持原判）</div>
+
+    <h2>法條節點（依法規分類）</h2>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--hue-copyright)"></span> 著作權法</div>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--hue-civil)"></span> 民法</div>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--hue-corp)"></span> 公司法</div>
+
+    <h2>法條彼此的關聯（弧線）</h2>
+    <div class="legend-row"><span class="swatch" style="background:var(--law-trigger)"></span> 構成要件→法律效果</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--law-alt)"></span> 備位／擇一適用</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--law-absorb)"></span> 法條競合／吸收</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--law-lex)"></span> 特別法／普通法對應</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--law-bridge)"></span> 時效屆滿後之請求權銜接</div>
+    <div class="legend-note">點一下任一法條節點，右側面板會列出與它有實體法關聯的其他條文及關係說明。</div>
+
+    <h2>被告方節點（菱形）＆案件間關聯</h2>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--party);transform:rotate(45deg)"></span> 被告（自然人／公司），連線指向其涉訟之所有案件</div>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--law-lex)"></span> 刑事判決為據（刑訴§500，方向：刑事→民事）</div>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--law-alt)"></span> 援引另案判決／證據（方向：援引方→被援引方）</div>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--ink-muted)"></span> 空心圓＝參考節點（未收錄全文之刑事一審）</div>
+    <div class="legend-note">留意 p2「黃博詮／台灣安博企業」同時連到附民案（c02）、刑事本案（c11）與另一條完全獨立的民事訴訟（c07/c08），是橫跨兩個案件家族的關鍵被告。</div>
+
+    <h2>原告方節點（三角形）</h2>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--plaintiff);clip-path:polygon(50% 0%,0% 100%,100% 100%)"></span> 原告電視台聯盟／個別電視台</div>
+    <div class="legend-row"><span class="swatch sq" style="background:var(--plaintiff);clip-path:polygon(50% 0%,0% 100%,100% 100%)"></span> 原告（告訴）訴訟代理人</div>
+    <div class="legend-note">q3「林聖鈞律師」與 q4「戴智權律師」分別是兩條互不相交的訴訟軌跡：前者負責獨立民事訴訟（機上盒經銷商），後者負責刑事告訴＋附帶民事（機房訊號源頭），同一批電視台委任兩個律師團隊分頭進行。</div>
+
+    <h2>證據優劣點（僅標示逆轉關鍵案件）</h2>
+    <div class="legend-row"><span class="swatch" style="background:var(--evidence-strong)"></span> 對該案「被告」有利之證據</div>
+    <div class="legend-row"><span class="swatch" style="background:var(--evidence-weak)"></span> 對該案「被告」不利之證據</div>
+    <div class="legend-note">連線樣式：粗實線＝審級關聯（上訴／發回）；細虛線＝案件援引法條；短點線＝案件對應之關鍵證據</div>
+
+    <h2>案件家族（點選聚焦、再點取消）</h2>
+    <div class="fam-wrap" id="famChips"></div>
+
+    <h2>使用說明</h2>
+    <div class="legend-note">
+      拖曳背景可平移，滾輪可縮放。點一下節點看詳細內容，拖曳節點可微調版面。案件詳情內含事實摘要、判決結果、關鍵證據與引用法條，並附判決全文連結。
+    </div>
+  </aside>
+
+  <main>
+    <canvas id="graph"></canvas>
+    <div class="tooltip" id="tooltip"></div>
+    <div class="zoom-ctrl">
+      <button id="zoomIn" title="放大">+</button>
+      <button id="zoomOut" title="縮小">−</button>
+      <button id="zoomReset" title="重置視角">⤾</button>
+    </div>
+  </main>
+
+  <div class="panel" id="panel">
+    <button class="panel-close" id="panelClose">✕</button>
+    <div id="panelBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================= 資料層 ============================= */
+
+const FAMILIES = {
+  wangZhiYuan:  {label:'王志遠（機房訊號源）',          color:'#3c53a0'},
+  huangBoQuan:  {label:'黃博詮／台灣安博（含圓陽・愛爾達）', color:'#7c5cae'},
+  yiLiAnBo:     {label:'一立／安博公司／艾奇寶（PRO2 系列）', color:'#2f8f8a'},
+  evpad:        {label:'亞易科技（EVPAD 易播電視盒）',     color:'#b9812a'},
+  boSi:         {label:'博思數位串流媒體（BOSTV）',       color:'#c1443c'},
+  mingChun:     {label:'銘淳・元博（PV BOX）',             color:'#5a8f3c'},
+  sanLi:        {label:'三麗・傑碩',                       color:'#3c8fae'},
+  huangJianAn:  {label:'黃建安（中安 BOX）',               color:'#8f5c3c'},
+  quanShiFu:    {label:'全視福（C-820）',                  color:'#6a6a6a'},
+  huangChongKai:{label:'黃崇凱（金門經銷）',               color:'#a05c9a'},
+  guYaoChang:   {label:'辜耀昌集團（臺中機房）',           color:'#4a7c59'},
+};
+
+// 法條節點
+const LAWS = [
+  {id:'l1', cat:'copyright', label:'著作權法§87Ⅰ⑦', full:'未經授權對公眾提供可公開傳輸／重製技術而受利益，視為侵害'},
+  {id:'l2', cat:'copyright', label:'著作權法§87Ⅰ⑧①', full:'提供公眾使用匯集侵權著作網址之電腦程式，視為侵害'},
+  {id:'l3', cat:'copyright', label:'著作權法§87Ⅰ⑧②', full:'指導、協助或預設路徑供公眾使用侵權程式，視為侵害（本圖最常被引用的擬制侵害條款）'},
+  {id:'l4', cat:'copyright', label:'著作權法§87Ⅰ⑧③', full:'製造、輸入或銷售載有匯集侵權網址程式之設備，視為侵害'},
+  {id:'l5', cat:'copyright', label:'著作權法§88Ⅰ', full:'因故意過失不法侵害著作財產權，負損害賠償責任；數人共同侵害連帶負責'},
+  {id:'l6', cat:'copyright', label:'著作權法§88Ⅱ', full:'損害賠償得依差額法或侵害人所得利益計算'},
+  {id:'l7', cat:'copyright', label:'著作權法§88Ⅲ', full:'不易證明實際損害額時，法院得依侵害情節酌定賠償額（NT$1萬～500萬）'},
+  {id:'l8', cat:'copyright', label:'著作權法§89-1', full:'侵害著作財產權損害賠償請求權，2年間不行使而消滅'},
+  {id:'l9', cat:'copyright', label:'著作權法§91Ⅱ', full:'意圖銷售而擅自以重製方法侵害著作財產權罪'},
+  {id:'l10',cat:'copyright', label:'著作權法§92', full:'擅自以公開播送／公開傳輸方法侵害著作財產權罪'},
+  {id:'l11',cat:'copyright', label:'著作權法§93④', full:'違反第87條第1項第7款或第8款規定之處罰條款'},
+  {id:'l12',cat:'copyright', label:'著作權法§101', full:'法人之代表人因執行業務犯罪者，兩罰法人及行為人'},
+  {id:'l13',cat:'civil',     label:'民法§184Ⅰ', full:'一般侵權行為之損害賠償責任'},
+  {id:'l14',cat:'civil',     label:'民法§185Ⅰ', full:'共同侵權行為，連帶負損害賠償責任'},
+  {id:'l15',cat:'civil',     label:'民法§28', full:'法人對其董事或有代表權之人因執行職務所加於他人之損害，與行為人連帶負賠償責任'},
+  {id:'l16',cat:'corp',      label:'公司法§23Ⅱ', full:'公司負責人對於公司業務之執行，如有違反法令致他人受損害，對他人應與公司負連帶賠償責任'},
+  {id:'l17',cat:'civil',     label:'民法§197Ⅰ', full:'侵權行為損害賠償請求權，知悉起2年、行為起10年不行使而消滅'},
+  {id:'l18',cat:'civil',     label:'民法§197Ⅱ', full:'【時效銜接關鍵】前項時效完成後，賠償義務人如因侵權行為受利益致被害人受損害者，仍應依不當得利規定返還所受利益'},
+  {id:'l19',cat:'civil',     label:'民法§179', full:'不當得利返還請求權之基本規定'},
+  {id:'l20',cat:'corp',      label:'公司法§8Ⅲ', full:'雖非登記之董事，實質上執行董事業務或實質控制公司之人事、財務或業務經營而實質指揮董事執行業務者，與該法所定之董事同負民、刑事及行政罰責任（影子負責人／實質負責人條款）'},
+];
+
+// 法條與法條之間的實體法關係（非案件引用，而是條文彼此的體系關聯）
+// kind: trigger=構成要件導致之效果／triggers刑罰或民事責任
+//       alt=備位或擇一適用關係
+//       absorb=法條競合、吸收關係（實務見解）
+//       bridge=時效屆滿後轉向他請求權基礎之銜接關係（訴訟策略關鍵）
+//       lex=特別法／普通法對應關係
+const LAW_RELATIONS = [
+  {a:'l1', b:'l11', kind:'trigger', label:'違反§87Ⅰ⑦ → 依§93④科刑'},
+  {a:'l2', b:'l11', kind:'trigger', label:'違反§87Ⅰ⑧①→依§93④科刑'},
+  {a:'l3', b:'l11', kind:'trigger', label:'違反§87Ⅰ⑧②→依§93④科刑'},
+  {a:'l4', b:'l11', kind:'trigger', label:'違反§87Ⅰ⑧③→依§93④科刑'},
+  {a:'l1', b:'l5',  kind:'trigger', label:'視為侵害 → 負§88Ⅰ民事賠償責任'},
+  {a:'l2', b:'l5',  kind:'trigger', label:'視為侵害 → 負§88Ⅰ民事賠償責任'},
+  {a:'l3', b:'l5',  kind:'trigger', label:'視為侵害 → 負§88Ⅰ民事賠償責任'},
+  {a:'l4', b:'l5',  kind:'trigger', label:'視為侵害 → 負§88Ⅰ民事賠償責任'},
+  {a:'l9', b:'l10', kind:'absorb',  label:'實務見解：91Ⅱ重製罪吸收92公開傳輸罪，不另論罪'},
+  {a:'l9', b:'l12', kind:'trigger', label:'行為人有罪 → 法人依§101科罰金（兩罰）'},
+  {a:'l5', b:'l6',  kind:'alt',     label:'損害賠償方式擇一：差額法或侵害人所得利益（§88Ⅱ）'},
+  {a:'l5', b:'l7',  kind:'alt',     label:'不易證明實際損害時，備位改依§88Ⅲ酌定賠償額'},
+  {a:'l6', b:'l7',  kind:'alt',     label:'§88Ⅱ舉證失敗時之備位路徑'},
+  {a:'l5', b:'l8',  kind:'trigger', label:'民事請求權受§89-1（2年）時效限制'},
+  {a:'l8', b:'l17', kind:'lex',     label:'著作權法§89-1為民法§197Ⅰ之特別規定，效果相同（均2年）'},
+  {a:'l18',b:'l19', kind:'bridge',  label:'【關鍵】依§197Ⅱ，侵權請求權罹時效後仍可改依§179不當得利請求返還（15年時效）——113民著上8號採此路徑逆轉'},
+  {a:'l17',b:'l18', kind:'trigger', label:'§197Ⅰ時效完成 → 開啟§197Ⅱ不當得利返還義務'},
+  {a:'l13',b:'l5',  kind:'lex',     label:'著作權法§88Ⅰ為民法§184Ⅰ之特別規定，優先適用'},
+  {a:'l13',b:'l14', kind:'trigger', label:'數人共同侵害 → 依§185Ⅰ連帶負責'},
+  {a:'l14',b:'l15', kind:'trigger', label:'公司侵權行為 → 負責人依民法§28連帶負責'},
+  {a:'l14',b:'l16', kind:'trigger', label:'公司侵權行為 → 負責人依公司法§23Ⅱ連帶負責'},
+  {a:'l13',b:'l15', kind:'trigger', label:'公司侵權行為 → 負責人依民法§28連帶負責'},
+  {a:'l13',b:'l16', kind:'trigger', label:'公司侵權行為 → 負責人依公司法§23Ⅱ連帶負責'},
+  {a:'l15',b:'l16', kind:'alt',     label:'民法§28與公司法§23Ⅱ常於訴狀中併列為擇一或競合之請求基礎'},
+  {a:'l16',b:'l20', kind:'alt',     label:'無法對「登記負責人」以外之人主張§23Ⅱ時，須改以§8Ⅲ「實質負責人」理論將其拉入——114民著訴83（艾奇寶／蔡承凱）案採此路徑'},
+  {a:'l13',b:'l17', kind:'trigger', label:'一般侵權請求權同受§197Ⅰ（2年）時效限制'},
+  {a:'l19',b:'l13', kind:'alt',     label:'被害人得於侵權行為與不當得利間擇一或併行主張'},
+];
+
+// 案件節點
+// status: good=電視台／檢方獲支持, bad=未獲支持, mixed=部分支持或維持原判
+const CASES = [
+  {id:'c01', fam:'wangZhiYuan', no:'108智重附民2', level:'一審附民', court:'新北地院', date:'2020-07-02', status:'mixed',
+    fact:'王志遠加入「何康寧」集團架設機房擷取有線電視訊號，重製後上傳供安博盒子使用者收視。',
+    verdict:'13家電視台各獲賠100萬元（原告求償逾21億元），逾額駁回。',
+    articles:['l5','l6','l7','l13','l14'],
+    url:'https://dr-lawbot.com/fullview/PCDM%2C108%2C%E6%99%BA%E9%87%8D%E9%99%84%E6%B0%91%2C2%2C20200702%2C1'},
+  {id:'c02', fam:'huangBoQuan', no:'112智重附民4/7', level:'一審附民', court:'新北地院', date:'2024-02-27', status:'mixed',
+    fact:'黃博詮提供友人OTT會員帳號予境外集團竊取播放憑證，供安博盒子使用者收視17家電視台頻道。',
+    verdict:'依每頻道酌定250萬元判賠，逾額駁回。',
+    articles:['l5','l6','l7','l13','l14','l16'],
+    url:'https://dr-lawbot.com/fullview/PCDM%2C112%2C%E6%99%BA%E9%87%8D%E9%99%84%E6%B0%91%2C4%2C20240227%2C1'},
+  {id:'c04', fam:'huangBoQuan', no:'112智重附民5/8', level:'一審附民', court:'新北地院', date:'2024-01-24', status:'mixed',
+    fact:'圓陽科技光華商場店店員現場指導消費者安裝UBTV／UBLIVE等APP。',
+    verdict:'依每頻道酌定1萬元判賠，16/17家原告勝訴，世新有線因頻道未現於蒐證畫面而敗訴。',
+    articles:['l3','l5','l6','l7','l13','l14','l16'],
+    url:'https://dr-lawbot.com/fullview/PCDM%2C112%2C%E6%99%BA%E9%87%8D%E9%99%84%E6%B0%91%2C5%2C20240124%2C1'},
+  {id:'c06', fam:'huangBoQuan', no:'112智附民17', level:'一審附民', court:'新北地院', date:'2024-01-24', status:'bad',
+    fact:'愛爾達科技單獨對圓陽公司等提起附帶民事求償，主張其體育頻道遭安博機上盒使用者收視。',
+    verdict:'蒐證畫面未涵蓋愛爾達頻道，且無證據證明測試機上盒係被告所售，全部駁回。',
+    articles:['l5'],
+    url:'https://dr-lawbot.com/fullview/PCDM%2C112%2C%E6%99%BA%E9%99%84%E6%B0%91%2C17%2C20240124%2C1'},
+  {id:'c07', fam:'yiLiAnBo', no:'110民著訴126', level:'一審', court:'智慧財產及商業法院', date:'2024-02-20', status:'bad',
+    fact:'東森等10家電視台對一立公司、台灣安博公司提起獨立民事訴訟，主張PRO2x950機上盒侵害公開傳輸權。',
+    verdict:'認定程式係消費者自行下載、機上盒未內建，屬科技中立，全部駁回。',
+    articles:['l1','l3','l4','l13','l15','l16','l17'],
+    evidence:[
+      {q:'strong', side:'defendant', text:'公證錄影顯示系爭程式係消費者自行於公開網路下載，非機上盒內建'},
+      {q:'strong', side:'defendant', text:'客服對話僅答覆「請上網搜尋」，未提供下載連結或安裝指導'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C110%2C%E6%B0%91%E8%91%97%E8%A8%B4%2C126%2C20240220%2C2'},
+  {id:'c08', fam:'yiLiAnBo', no:'113民著上8', level:'二審（逆轉）', court:'智慧財產及商業法院', date:'2025-09-04', status:'good',
+    fact:'東森等10家電視台就c07敗訴部分上訴。',
+    verdict:'認定機上盒出廠即Root越獄版、QR Code客服協助安裝；侵權行為請求權罹時效，改依不當得利判一立公司賠355.25萬元、安博公司賠420萬元。',
+    articles:['l1','l3','l6','l13','l15','l16','l17','l18','l19'],
+    evidence:[
+      {q:'weak', side:'defendant', text:'網路開箱文與現存廣告仍載「越獄ROOT加強版」字樣'},
+      {q:'weak', side:'defendant', text:'機上盒QR Code客服帳號名稱與安博公司英文名稱高度近似'},
+      {q:'strong', side:'defendant', text:'侵權行為請求權已罹2年時效（108年公證起算）'},
+      {q:'weak', side:'defendant', text:'時效抗辯成立後，法院轉依不當得利（15年時效）仍判賠'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C113%2C%E6%B0%91%E8%91%97%E4%B8%8A%2C8%2C20250904%2C4'},
+  {id:'c19', fam:'yiLiAnBo', no:'114民著訴83', level:'一審（本案）', court:'智慧財產及商業法院', date:'2026-05-29', status:'bad',
+    fact:'東森等10家電視台對艾奇寶科技、李孟宸、蔡承凱提起獨立民事訴訟，主張其銷售之PRO2機上盒與c07/c08案侵權機上盒同源。',
+    verdict:'原告未能證明被告機上盒與另案機上盒同源，廣告頻道表無時間戳記無法確認修法後仍使用，全部駁回。',
+    articles:['l2','l3','l4','l20'],
+    evidence:[
+      {q:'strong', side:'defendant', text:'被證6網頁編輯紀錄證明頻道表已於2019/5/22撤除（緊貼87條⑧修法時點）'},
+      {q:'strong', side:'defendant', text:'被證7／8經銷貼紙、外盒照片證明公證物與己方販售批號不同'},
+      {q:'strong', side:'defendant', text:'廣告文案未含「越獄」「免費看第四台」等教唆字樣'},
+      {q:'strong', side:'defendant', text:'被證11瀏覽器列印實驗證明原證1無時間戳記，非同時點列印'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C114%2C%E6%B0%91%E8%91%97%E8%A8%B4%2C83%2C20260529%2C1'},
+  {id:'c09', fam:'boSi', no:'110民著訴89', level:'一審', court:'智慧財產及商業法院', date:'2022-07-29', status:'mixed',
+    fact:'東森等9家電視台對博思公司、劉兆龍提起獨立訴訟，主張BOSTV機上盒內建直播APP侵權。',
+    verdict:'依每件著作5萬元酌定賠償，一部勝訴。',
+    articles:['l1','l5','l7','l13','l14','l15','l16'],
+    evidence:[
+      {q:'weak', side:'defendant', text:'機上盒遙控器「直播」鍵可直接開啟BOSTV APP（等同內建）'},
+      {q:'weak', side:'defendant', text:'劉兆龍於YouTube發布教學影片指導下載安裝'},
+      {q:'weak', side:'defendant', text:'華悅匯授權書簽署時間早於博思公司設立日期，明顯矛盾'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C110%2C%E6%B0%91%E8%91%97%E8%A8%B4%2C89%2C20220729%2C2'},
+  {id:'c20', fam:'boSi', no:'111民著上19', level:'二審（理由翻新、結論不變）', court:'智慧財產及商業法院', date:'2023-11-28', status:'mixed',
+    fact:'兩造均就c09一部勝敗判決提起上訴。',
+    verdict:'改認屬「公開播送」而非「公開傳輸」，惟仍依§87Ⅰ⑧②視為侵害，賠償金額維持不變。',
+    articles:['l3','l5','l7','l16'],
+    evidence:[{q:'weak', side:'defendant', text:'消費者僅能單純觀看、無法自選時地接收內容，法律定性改採公開播送（有利但結論不變）'}],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C111%2C%E6%B0%91%E8%91%97%E4%B8%8A%2C19%2C20231128%2C1'},
+  {id:'c21', fam:'boSi', no:'113台上276', level:'三審（裁定）', court:'最高法院', date:'2024-03-20', status:'mixed',
+    fact:'電視台不服c20上訴第三審。',
+    verdict:'上訴不合法駁回，二審判決確定。',
+    articles:[],
+    url:'https://dr-lawbot.com/fullview/TPSV%2C113%2C%E5%8F%B0%E4%B8%8A%2C276%2C20240320%2C1'},
+  {id:'c10', fam:'mingChun', no:'112民著上21', level:'二審', court:'智慧財產及商業法院', date:'2026-01-28', status:'mixed',
+    fact:'東森等9家電視台對銘淳、元博、金豐收等及負責人提起訴訟，主張PV BOX機上盒指導安裝侵權。',
+    verdict:'逐一審查授權合約用語，僅部分節目認定取得公開傳輸權，其餘因僅載「公開播送權」而駁回，二審增加已認定部分之賠償金額。',
+    articles:['l2','l3','l4','l5','l6','l7','l16'],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C112%2C%E6%B0%91%E8%91%97%E4%B8%8A%2C21%2C20260128%2C2'},
+  {id:'c11', fam:'huangBoQuan', no:'112智訴3', level:'一審刑事本案', court:'新北地院', date:'2024-02-27', status:'good',
+    fact:'黃博詮提供OTT帳號予境外集團竊訊供安博盒子使用者收視。',
+    verdict:'黃博詮有罪，處有期徒刑4年；台灣安博公司科罰金100萬元。',
+    articles:['l9','l12'],
+    url:'https://dr-lawbot.com/fullview/PCDM%2C112%2C%E6%99%BA%E8%A8%B4%2C3%2C20240227%2C2'},
+  {id:'c12', fam:'huangChongKai', no:'113智簡1', level:'一審簡易', court:'金門地院', date:'2024-06-27', status:'good',
+    fact:'黃崇凱為安博機上盒經銷商，於銷售現場指導協助消費者安裝UBTV／UBLIVE等APP。',
+    verdict:'有罪，處有期徒刑4月，緩刑2年；因機上盒未內建程式，未認定有可沒收之犯罪所得。',
+    articles:['l3','l11'],
+    url:'https://dr-lawbot.com/fullview/KMDM%2C113%2C%E6%99%BA%E7%B0%A1%2C1%2C20240627%2C1'},
+  {id:'c13', fam:'sanLi', no:'110智訴9', level:'一審刑事', court:'臺中地院', date:'2022-05-10', status:'mixed',
+    fact:'三麗公司進口安博盒子售予傑碩公司，傑碩公司透過網路平台轉售消費者。',
+    verdict:'兩名負責人及兩家公司均有罪；另涉與王志遠、朱志浩共犯部分因證據不足不另為無罪諭知。',
+    articles:['l1','l11'],
+    url:'https://dr-lawbot.com/fullview/TCDM%2C110%2C%E6%99%BA%E8%A8%B4%2C9%2C20220510%2C1'},
+  {id:'c14', fam:'guYaoChang', no:'110刑智上訴25', level:'二審（撤銷改判）', court:'智慧財產及商業法院', date:'2023-10-31', status:'good',
+    fact:'辜耀昌集團於臺中多地設置機房擷取8家電視台頻道訊號，供境外「蘇生」使用。',
+    verdict:'原判決撤銷改判，正犯4人、幫助犯3人共7名被告全數有罪。',
+    articles:['l9'],
+    url:'https://dr-lawbot.com/fullview/IPCM%2C110%2C%E5%88%91%E6%99%BA%E4%B8%8A%E8%A8%B4%2C25%2C20231031%2C3'},
+  {id:'c15', fam:'wangZhiYuan', no:'110刑智上更(一)6', level:'更一審', court:'智慧財產及商業法院', date:'2022-06-29', status:'good',
+    fact:'王志遠與「何康寧」共同架設機房擷取11家電視台頻道訊號供安博盒子使用者收視。',
+    verdict:'有罪，處有期徒刑1年，緩刑4年，附條件應賠償11家電視台各50萬元。',
+    articles:['l9'],
+    evidence:[{q:'weak', side:'defendant', text:'獲判緩刑但附有2年內履行賠償之條件，為後續更二審埋下變數'}],
+    url:'https://dr-lawbot.com/fullview/IPCM%2C110%2C%E5%88%91%E6%99%BA%E4%B8%8A%E6%9B%B4%28%E4%B8%80%29%2C6%2C20220629%2C2'},
+  {id:'c16', fam:'quanShiFu', no:'104刑智上易82', level:'二審（撤銷改判）', court:'智慧財產法院', date:'2016-06-30', status:'good',
+    fact:'全視福公司透過C-820機上盒付費會員制系統，使消費者連結伺服器公開傳輸多家電視台節目。',
+    verdict:'原審依「單純轉貼網址」見解為無罪／輕判見解，二審撤銷改判，5名被告全數有罪。',
+    articles:['l1','l11'],
+    evidence:[
+      {q:'weak', side:'defendant', text:'系統為封閉式付費會員制，公司對整個傳輸過程具有控制權（非單純轉貼網址）'},
+      {q:'weak', side:'defendant', text:'檢察官於二審追加§87Ⅰ⑦罪名，補足原起訴法律漏洞'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCM%2C104%2C%E5%88%91%E6%99%BA%E4%B8%8A%E6%98%93%2C82%2C20160630%2C3'},
+  {id:'c17', fam:'huangJianAn', no:'111刑智上訴27', level:'二審（撤銷改判）', court:'智慧財產及商業法院', date:'2023-05-18', status:'good',
+    fact:'黃建安向大陸廠商購入內建「高清直播」APP之「中安BOX」機上盒銷售牟利。',
+    verdict:'原判決有罪部分撤銷改判，仍為有罪，並更正銷售數量與犯罪所得金額。',
+    articles:['l9','l10'],
+    url:'https://dr-lawbot.com/fullview/IPCM%2C111%2C%E5%88%91%E6%99%BA%E4%B8%8A%E8%A8%B4%2C27%2C20230518%2C1'},
+  {id:'c18', fam:'wangZhiYuan', no:'112刑智上更二2', level:'更二審（最終）', court:'智慧財產及商業法院', date:'2025-02-19', status:'good',
+    fact:'與c15同案，經最高法院第二次發回更審。',
+    verdict:'有罪，量刑降為10月，但因逾6年未履行c01確定之民事賠償且告訴人不同意，此次未獲緩刑。',
+    articles:['l9'],
+    evidence:[{q:'weak', side:'defendant', text:'未積極履行前案民事賠償義務逾6年，成為法院拒絕再給緩刑之關鍵理由'}],
+    url:'https://dr-lawbot.com/fullview/IPCM%2C112%2C%E5%88%91%E6%99%BA%E4%B8%8A%E6%9B%B4%E4%BA%8C%2C2%2C20250219%2C3'},
+  {id:'c22', fam:'evpad', no:'110民著訴121', level:'一審', court:'智慧財產及商業法院', date:'2023-09-05', status:'bad',
+    fact:'東森等11家電視台對亞易科技、黃智強、林憲明提起訴訟，主張EVPAD易播電視盒侵權。',
+    verdict:'認定機上盒未內建侵權程式、屬科技中立，全部駁回。',
+    articles:['l1','l2','l3','l4','l13','l14','l15','l16'],
+    evidence:[
+      {q:'strong', side:'defendant', text:'「恢復原廠設定」公證顯示「電視LIVE」僅為選單，須另行連網下載應用程式'},
+      {q:'strong', side:'defendant', text:'刑事鑑識證人證述：機上盒未下載應用程式即無法進行P2P傳輸'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C110%2C%E6%B0%91%E8%91%97%E8%A8%B4%2C121%2C20230905%2C2'},
+  {id:'c23', fam:'evpad', no:'112民著上20', level:'二審（逆轉）', court:'智慧財產及商業法院', date:'2024-10-24', status:'good',
+    fact:'東森等11家電視台就c22敗訴部分上訴。',
+    verdict:'維持機上盒未內建之認定，惟依廣告「越獄」字樣及供應鏈角色改認明知，依§87Ⅰ⑧②判賠76萬元；其餘駁回。',
+    articles:['l3','l5','l6','l7','l13','l15','l16'],
+    evidence:[
+      {q:'weak', side:'defendant', text:'官方授權賣場廣告載「獨家ROOT越獄版」「第四台免費看」「免月租費」'},
+      {q:'weak', side:'defendant', text:'林憲明自承協助其他代理商維修保固同型號機上盒（供應鏈角色被歸責）'},
+      {q:'strong', side:'defendant', text:'原告以應用程式版本日期推論預裝，經比對版本日期反而晚於購買日，論證不成立'},
+    ],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C112%2C%E6%B0%91%E8%91%97%E4%B8%8A%2C20%2C20241024%2C1'},
+  {id:'c24', fam:'evpad', no:'114民著上更一2', level:'更一審（最終）', court:'智慧財產及商業法院', date:'2026-01-09', status:'mixed',
+    fact:'東森等公司就c23未獲加碼部分（449萬元）上訴第三審，經最高法院部分發回更審。',
+    verdict:'上訴駁回，維持c23核定之76萬元，不另增加賠償金額；明確區分「主觀共同加害」與「客觀行為關連共同」二種共同侵權型態。',
+    articles:['l3','l14','l16'],
+    url:'https://dr-lawbot.com/fullview/IPCV%2C114%2C%E6%B0%91%E8%91%97%E4%B8%8A%E6%9B%B4%E4%B8%80%2C2%2C20260109%2C1'},
+];
+
+// 參考節點：未列入24篇全文分析、但為關係鏈中不可或缺之基礎判決
+const REF_CASES = [
+  {id:'r1', fam:'wangZhiYuan', no:'108智訴18', level:'刑事一審（未收錄全文，僅供關係參考）',
+    note:'王志遠違反著作權法刑事一審判決。c01（附民）之損害賠償事實、及c15／c18歷次刑事上訴審之犯罪事實認定，均源自本案。'},
+];
+
+// 案件家族之間的「共同基礎」關係（同一犯罪集團／同一民刑事本案）
+const FAMILY_LINK_EDGES = [
+  {a:'c18', b:'c01', kind:'family'}, // 更二審量刑時考量c01確定判決未獲履行
+];
+
+// 明確審級（上訴／發回）關聯
+const APPEAL_EDGES = [
+  {a:'c07', b:'c08'},
+  {a:'c09', b:'c20'},
+  {a:'c20', b:'c21'},
+  {a:'c22', b:'c23'},
+  {a:'c23', b:'c24'},
+  {a:'c15', b:'c18'},
+  {a:'r1',  b:'c15'}, // 王志遠刑事一審 → 更一審（中間之前審109刑智上訴23未收錄，簡化直接連線）
+];
+
+// 刑附民／獨立民事「以刑事判決認定事實為據」關聯（刑事訴訟法§500）——方向：刑事本案 → 民事求償案
+const CRIM_BASIS_EDGES = [
+  {a:'r1',  b:'c01'}, // 王志遠刑事一審 → 13家電視台附民求償
+  {a:'c11', b:'c02'}, // 黃博詮刑事本案 → 17家電視台附民求償
+  {a:'c11', b:'c04'}, // 黃博詮刑事本案 → 圓陽經銷商附民求償
+  {a:'c11', b:'c06'}, // 黃博詮刑事本案 → 愛爾達附民求償（雖敗訴，仍以同一刑事事實為出發點）
+];
+
+// 案件援引「另案」判決或公證資料作為己案證據之關聯——方向：援引方 → 被援引方
+const EVID_REF_EDGES = [
+  {a:'c19', b:'c11'}, // 原證6：112智訴3刑事判決
+  {a:'c19', b:'c07'}, // 原證4/5：一立/安博PRO2x950公證書
+  {a:'c19', b:'c08'}, // 主張系爭機上盒與另案上訴審認定侵權之機上盒同源
+];
+
+// 被告方（自然人／公司）節點——同一被告橫跨多個案件時，即為連結不同案件家族的實質關係
+// 其中 p2「黃博詮／台灣安博企業」同時橫跨「huangBoQuan」與「yiLiAnBo」兩個家族，是全圖最關鍵的跨家族連結
+const PARTIES = [
+  {id:'p1',  label:'王志遠',              cases:['c01','c15','c18']},
+  {id:'p2',  label:'黃博詮／台灣安博企業有限公司', cases:['c02','c11','c07','c08']},
+  {id:'p3',  label:'一立精密科技／郭子揚', cases:['c07','c08']},
+  {id:'p4',  label:'圓陽科技／陳弘仁等三人', cases:['c04','c06']},
+  {id:'p5',  label:'博思數位串流媒體／劉兆龍', cases:['c09','c20','c21']},
+  {id:'p6',  label:'亞易科技／黃智強・林憲明', cases:['c22','c23','c24']},
+  {id:'p7',  label:'艾奇寶科技／蔡承凱・李孟宸', cases:['c19']},
+  {id:'p8',  label:'銘淳・元博・金豐收等9人', cases:['c10']},
+  {id:'p9',  label:'三麗科技／傑碩資訊',   cases:['c13']},
+  {id:'p10', label:'黃崇凱',              cases:['c12']},
+  {id:'p11', label:'黃建安（中安企業社）', cases:['c17']},
+  {id:'p12', label:'全視福公司（5名被告）', cases:['c16']},
+  {id:'p13', label:'辜耀昌集團（7名被告）', cases:['c14']},
+];
+
+// 原告方節點——分兩類：①電視台原告聯盟／個別電視台，②原告訴訟代理人（律師團隊）
+// q3／q4 律師團隊分工，是原告方最具體的跨案件關聯：同一批電視台委任不同律師團隊處理「附民＋刑事告訴」與「獨立民事訴訟」兩條完全不同的訴訟軌跡
+const PLAINTIFFS = [
+  {id:'q1', label:'核心電視台聯盟（東森／中天／三立／聯利／飛凡／年代／壹傳媒／八大／緯來／全球紀實）',
+    cases:['c01','c02','c04','c07','c08','c09','c10','c19','c20','c21','c22','c23','c24']},
+  {id:'q2', label:'愛爾達科技股份有限公司（獨立提告）', cases:['c06']},
+  {id:'q3', label:'原告訴訟代理人：林聖鈞律師／複代理人洪云柔律師（獨立民事訴訟軌跡）',
+    cases:['c07','c08','c09','c10','c19','c20','c21','c22','c23','c24']},
+  {id:'q4', label:'原告（告訴）代理人：戴智權律師／吳佩蓮律師（刑事告訴＋附帶民事軌跡）',
+    cases:['c01','c02','c04','c06','c11']},
+];
+
+/* ============================= 圖資料組裝 ============================= */
+
+const nodes = [];
+const edges = [];
+
+function famColor(fam){ return FAMILIES[fam].color; }
+function lawColor(cat){ return cat==='copyright' ? 'var(--hue-copyright)' : cat==='civil' ? 'var(--hue-civil)' : 'var(--hue-corp)'; }
+function statusColor(status){
+  return status==='good' ? 'var(--status-good)' : status==='bad' ? 'var(--status-bad)' : 'var(--status-mixed)';
+}
+function resolveVar(v){
+  if (typeof v === 'string' && v.startsWith('var(')) {
+    const name = v.slice(4, -1);
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888';
+  }
+  return v;
+}
+
+CASES.forEach(c=>{
+  nodes.push({
+    id:c.id, type:'case', label:c.no, r:15,
+    color: statusColor(c.status),
+    ring: famColor(c.fam),
+    data:c,
+    x: Math.random()*800+200, y: Math.random()*600+150,
+    vx:0, vy:0, fixed:false,
+  });
+  (c.articles||[]).forEach(lid=>{
+    edges.push({a:c.id, b:lid, kind:'cite'});
+  });
+  (c.evidence||[]).forEach((ev,i)=>{
+    const eid = c.id+'_ev'+i;
+    nodes.push({
+      id:eid, type:'evidence', label:'', r:5.5,
+      color: ev.q==='strong' ? 'var(--evidence-strong)' : 'var(--evidence-weak)',
+      data:{caseId:c.id, ...ev},
+      x: Math.random()*800+200, y: Math.random()*600+150,
+      vx:0, vy:0, fixed:false,
+    });
+    edges.push({a:c.id, b:eid, kind:'evidence'});
+  });
+});
+
+LAWS.forEach(l=>{
+  nodes.push({
+    id:l.id, type:'law', label:l.label, r:9,
+    color: lawColor(l.cat), data:l,
+    x: Math.random()*800+200, y: Math.random()*600+150,
+    vx:0, vy:0, fixed:false,
+  });
+});
+
+REF_CASES.forEach(r=>{
+  nodes.push({
+    id:r.id, type:'refCase', label:r.no, r:12,
+    color: 'var(--ink-muted)', ring: famColor(r.fam), data:r,
+    x: Math.random()*800+200, y: Math.random()*600+150,
+    vx:0, vy:0, fixed:false,
+  });
+});
+
+PARTIES.forEach(p=>{
+  nodes.push({
+    id:p.id, type:'party', label:p.label, r:10,
+    color:'var(--party)', data:p,
+    x: Math.random()*800+200, y: Math.random()*600+150,
+    vx:0, vy:0, fixed:false,
+  });
+  p.cases.forEach(cid=> edges.push({a:p.id, b:cid, kind:'partyLink'}));
+});
+
+PLAINTIFFS.forEach(q=>{
+  nodes.push({
+    id:q.id, type:'plaintiff', label:q.label, r: q.id==='q1' ? 13 : 10,
+    color:'var(--plaintiff)', data:q,
+    x: Math.random()*800+200, y: Math.random()*600+150,
+    vx:0, vy:0, fixed:false,
+  });
+  q.cases.forEach(cid=> edges.push({a:q.id, b:cid, kind:'plaintiffLink'}));
+});
+
+APPEAL_EDGES.forEach(e=> edges.push({a:e.a, b:e.b, kind:'appeal'}));
+FAMILY_LINK_EDGES.forEach(e=> edges.push({a:e.a, b:e.b, kind:e.kind}));
+LAW_RELATIONS.forEach(e=> edges.push({a:e.a, b:e.b, kind:'lawlink', rel:e.kind, label:e.label}));
+CRIM_BASIS_EDGES.forEach(e=> edges.push({a:e.a, b:e.b, kind:'crimBasis'}));
+EVID_REF_EDGES.forEach(e=> edges.push({a:e.a, b:e.b, kind:'evidRef'}));
+
+const nodeById = Object.fromEntries(nodes.map(n=>[n.id,n]));
+
+/* ============================= 力導向模擬 ============================= */
+
+const famCentroids = {};
+(function initFamCentroids(){
+  const keys = Object.keys(FAMILIES);
+  const cols = 4;
+  keys.forEach((k,i)=>{
+    const col = i % cols, row = Math.floor(i/cols);
+    famCentroids[k] = { x: 260 + col*430, y: 200 + row*430 };
+  });
+})();
+
+function familyOf(nodeId){
+  const c = CASES.find(c=>c.id===nodeId) || REF_CASES.find(c=>c.id===nodeId);
+  return c ? c.fam : null;
+}
+
+let W=800,H=600;
+function resize(){
+  const main = document.querySelector('main');
+  W = main.clientWidth; H = main.clientHeight;
+  canvas.width = W*devicePixelRatio; canvas.height = H*devicePixelRatio;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+}
+
+function step(){
+  const REPEL = 2600, SPRING_APPEAL=0.045, SPRING_CITE=0.012, SPRING_EV=0.09, SPRING_FAM=0.02;
+  const CENTER = 0.0015, DAMP=0.82;
+  for (let i=0;i<nodes.length;i++){
+    const n = nodes[i];
+    if (n.fixed) continue;
+    for (let j=i+1;j<nodes.length;j++){
+      const m = nodes[j];
+      let dx = n.x-m.x, dy = n.y-m.y;
+      let d2 = dx*dx+dy*dy; if (d2<0.01) d2=0.01;
+      const d = Math.sqrt(d2);
+      const f = REPEL/d2;
+      const fx = (dx/d)*f, fy=(dy/d)*f;
+      n.vx += fx; n.vy += fy;
+      if (!m.fixed){ m.vx -= fx; m.vy -= fy; }
+    }
+    // 家族聚心力（案件與參考節點依家族聚攏；被告節點可能橫跨多家族，僅受彈簧力牽引，不強拉centroid）
+    if (n.type==='case' || n.type==='refCase'){
+      const fam = familyOf(n.id);
+      const c = famCentroids[fam];
+      if (c){ n.vx += (c.x-n.x)*CENTER*6; n.vy += (c.y-n.y)*CENTER*6; }
+    } else {
+      n.vx += (W/2-n.x)*CENTER; n.vy += (H/2-n.y)*CENTER;
+    }
+  }
+  edges.forEach(e=>{
+    const a = nodeById[e.a], b = nodeById[e.b];
+    if (!a||!b) return;
+    let rest = 140, k = SPRING_CITE;
+    if (e.kind==='appeal'){ rest=120; k=SPRING_APPEAL; }
+    else if (e.kind==='family'){ rest=150; k=SPRING_FAM; }
+    else if (e.kind==='evidence'){ rest=42; k=SPRING_EV; }
+    else if (e.kind==='lawlink'){ rest=95; k=0.02; }
+    else if (e.kind==='crimBasis'){ rest=110; k=0.05; }
+    else if (e.kind==='evidRef'){ rest=180; k=0.015; }
+    else if (e.kind==='partyLink'){ rest=90; k=0.035; }
+    else if (e.kind==='plaintiffLink'){ rest= e.a==='q1'||e.b==='q1' ? 220 : 100; k= e.a==='q1'||e.b==='q1' ? 0.012 : 0.03; }
+    let dx=b.x-a.x, dy=b.y-a.y;
+    let d=Math.sqrt(dx*dx+dy*dy)||0.01;
+    const f = (d-rest)*k;
+    const fx=(dx/d)*f, fy=(dy/d)*f;
+    if (!a.fixed){ a.vx+=fx; a.vy+=fy; }
+    if (!b.fixed){ b.vx-=fx; b.vy-=fy; }
+  });
+  nodes.forEach(n=>{
+    if (n.fixed) return;
+    n.vx*=DAMP; n.vy*=DAMP;
+    n.x += n.vx*0.9; n.y += n.vy*0.9;
+    n.x = Math.max(30, Math.min(W*3-30, n.x));
+    n.y = Math.max(30, Math.min(H*3-30, n.y));
+  });
+}
+
+/* ============================= 渲染 ============================= */
+
+const canvas = document.getElementById('graph');
+const ctx = canvas.getContext('2d');
+let camX=0, camY=0, zoom=0.62;
+let dragging=false, dragNode=null, dragStart=null, moved=false;
+let showLaw=true, showEvidence=true, showLawLink=true, showParty=true, showPlaintiff=true;
+let activeFamilies = new Set();
+let highlightId = null;
+
+function worldToScreen(x,y){ return [ (x-camX)*zoom + W/2, (y-camY)*zoom + H/2 ]; }
+function screenToWorld(x,y){ return [ (x-W/2)/zoom + camX, (y-H/2)/zoom + camY ]; }
+
+function visible(n){
+  if (n.type==='law' && !showLaw) return false;
+  if (n.type==='evidence' && !showEvidence) return false;
+  if (n.type==='party' && !showParty) return false;
+  if (n.type==='plaintiff' && !showPlaintiff) return false;
+  if (activeFamilies.size>0){
+    if (n.type==='case' || n.type==='refCase') return activeFamilies.has(familyOf(n.id));
+    if (n.type==='evidence') return activeFamilies.has(familyOf(n.data.caseId));
+    return true; // law/others stay visible but dimmed via edge logic
+  }
+  return true;
+}
+function dimmed(n){
+  if (activeFamilies.size===0) return false;
+  if (n.type==='law') return true;
+  return !visible(n);
+}
+
+function draw(){
+  ctx.save();
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  // grid
+  ctx.strokeStyle = getVar('--canvas-grid'); ctx.lineWidth=1;
+  const gStep = 60*zoom;
+  const offX = ((-camX*zoom)+W/2) % gStep;
+  const offY = ((-camY*zoom)+H/2) % gStep;
+  for (let x=offX; x<W; x+=gStep){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y=offY; y<H; y+=gStep){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  // edges
+  const lawlinkColor = {
+    trigger: getVar('--law-trigger'), alt: getVar('--law-alt'),
+    absorb: getVar('--law-absorb'), lex: getVar('--law-lex'), bridge: getVar('--law-bridge'),
+  };
+  edges.forEach(e=>{
+    if (e.kind==='lawlink' && !showLawLink) return;
+    const a=nodeById[e.a], b=nodeById[e.b];
+    if (!a||!b) return;
+    if (!visible(a) || !visible(b)) return;
+    const [ax,ay]=worldToScreen(a.x,a.y), [bx,by]=worldToScreen(b.x,b.y);
+    const dimEdge = dimmed(a)||dimmed(b) || (e.kind==='lawlink' && activeFamilies.size>0);
+    ctx.beginPath();
+    if (e.kind==='appeal'){
+      ctx.strokeStyle = getVar('--accent'); ctx.lineWidth=Math.max(1.6, 2.4*zoom); ctx.setLineDash([]);
+      ctx.globalAlpha = dimEdge ? 0.12 : 0.9;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='family'){
+      ctx.strokeStyle = getVar('--ink-muted'); ctx.lineWidth=Math.max(1,1.2*zoom); ctx.setLineDash([2,4]);
+      ctx.globalAlpha = dimEdge ? 0.12 : 0.9;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='cite'){
+      ctx.strokeStyle = getVar('--ink-muted'); ctx.lineWidth=Math.max(1,1.3*zoom); ctx.setLineDash([5,4]);
+      ctx.globalAlpha = dimEdge ? 0.1 : 0.62;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='crimBasis'){
+      ctx.strokeStyle = getVar('--law-lex'); ctx.lineWidth=Math.max(1.4,2*zoom); ctx.setLineDash([]);
+      ctx.globalAlpha = dimEdge ? 0.12 : 0.85;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='evidRef'){
+      ctx.strokeStyle = getVar('--law-alt'); ctx.lineWidth=Math.max(1,1.4*zoom); ctx.setLineDash([2,3]);
+      ctx.globalAlpha = dimEdge ? 0.1 : 0.8;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='partyLink'){
+      ctx.strokeStyle = getVar('--party-link'); ctx.lineWidth=Math.max(1,1.3*zoom); ctx.setLineDash([]);
+      ctx.globalAlpha = dimEdge ? 0.1 : 0.55;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='plaintiffLink'){
+      ctx.strokeStyle = getVar('--plaintiff-link'); ctx.lineWidth=Math.max(0.8,1.1*zoom);
+      ctx.setLineDash(e.a==='q1'||e.b==='q1' ? [1,3] : []);
+      ctx.globalAlpha = dimEdge ? 0.08 : (e.a==='q1'||e.b==='q1' ? 0.32 : 0.6);
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='evidence'){
+      ctx.strokeStyle = a.color; ctx.lineWidth=Math.max(0.8,1*zoom); ctx.setLineDash([1,3]);
+      ctx.globalAlpha = dimEdge ? 0.12 : 0.9;
+      ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    } else if (e.kind==='lawlink'){
+      // 弧線：與法條→法條「引用」虛線做視覺區隔，並依關係類型上色
+      const mx=(ax+bx)/2, my=(ay+by)/2;
+      const dx=bx-ax, dy=by-ay; const len=Math.sqrt(dx*dx+dy*dy)||1;
+      const nx=-dy/len, ny=dx/len; const bow=Math.min(30, len*0.18);
+      const cx=mx+nx*bow, cy=my+ny*bow;
+      ctx.strokeStyle = resolveVar(lawlinkColor[e.rel]||'--law-trigger');
+      ctx.lineWidth = Math.max(1, 1.5*zoom); ctx.setLineDash(e.rel==='bridge'?[6,3]:[]);
+      ctx.globalAlpha = dimEdge ? 0.08 : 0.65;
+      ctx.moveTo(ax,ay); ctx.quadraticCurveTo(cx,cy,bx,by); ctx.stroke();
+    }
+    ctx.setLineDash([]); ctx.globalAlpha=1;
+
+    if (e.kind==='appeal' || e.kind==='crimBasis' || e.kind==='evidRef'){
+      const ang = Math.atan2(by-ay,bx-ax);
+      const midx=(ax+bx)/2, midy=(ay+by)/2;
+      const arrowColor = e.kind==='appeal' ? getVar('--accent') : e.kind==='crimBasis' ? getVar('--law-lex') : getVar('--law-alt');
+      ctx.save();
+      ctx.translate(midx,midy); ctx.rotate(ang);
+      ctx.fillStyle = arrowColor;
+      ctx.globalAlpha = dimEdge ? 0.12 : 0.9;
+      ctx.beginPath(); ctx.moveTo(6,0); ctx.lineTo(-4,-4); ctx.lineTo(-4,4); ctx.closePath(); ctx.fill();
+      ctx.restore(); ctx.globalAlpha=1;
+    }
+  });
+
+  // nodes
+  nodes.forEach(n=>{
+    if (!visible(n) && activeFamilies.size===0) return;
+    const [sx,sy]=worldToScreen(n.x,n.y);
+    if (sx<-40||sx>W+40||sy<-40||sy>H+40) return;
+    const r = n.r*Math.max(0.55,zoom);
+    const dim = dimmed(n);
+    ctx.globalAlpha = dim ? 0.15 : 1;
+
+    if ((n.type==='case'||n.type==='refCase') && n.ring){
+      ctx.beginPath(); ctx.arc(sx,sy,r+3.5,0,Math.PI*2);
+      ctx.strokeStyle = resolveVar(n.ring); ctx.lineWidth=2.4;
+      if (n.type==='refCase') ctx.setLineDash([3,3]);
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (n.type==='party'){
+      ctx.save(); ctx.translate(sx,sy); ctx.rotate(Math.PI/4);
+      ctx.beginPath(); ctx.rect(-r*0.82,-r*0.82,r*1.64,r*1.64);
+      ctx.fillStyle = resolveVar(n.color); ctx.fill();
+      ctx.restore();
+    } else if (n.type==='plaintiff'){
+      ctx.save(); ctx.translate(sx,sy);
+      ctx.beginPath();
+      ctx.moveTo(0,-r*1.05); ctx.lineTo(r*0.95,r*0.8); ctx.lineTo(-r*0.95,r*0.8); ctx.closePath();
+      ctx.fillStyle = resolveVar(n.color); ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.beginPath(); ctx.arc(sx,sy,r,0,Math.PI*2);
+      ctx.fillStyle = resolveVar(n.color); ctx.fill();
+    }
+
+    if (n.id===highlightId){
+      ctx.beginPath(); ctx.arc(sx,sy,r+7,0,Math.PI*2);
+      ctx.strokeStyle = getVar('--focus'); ctx.lineWidth=2.5; ctx.stroke();
+    }
+
+    if (n.type!=='evidence' && zoom>0.42){
+      ctx.fillStyle = getVar('--ink');
+      ctx.font = (n.type==='case' ? '600 ' : '500 ') + Math.max(9, 10*Math.min(1.4,zoom)) + 'px -apple-system,"PingFang TC","Microsoft JhengHei",sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.fillText(n.label, sx, sy+r+4);
+    }
+    ctx.globalAlpha=1;
+  });
+
+  ctx.restore();
+}
+
+function getVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+function loop(){ step(); draw(); requestAnimationFrame(loop); }
+
+/* ============================= 互動 ============================= */
+
+function nodeAt(sx,sy){
+  for (let i=nodes.length-1;i>=0;i--){
+    const n = nodes[i];
+    if (!visible(n) && activeFamilies.size===0) continue;
+    const [x,y] = worldToScreen(n.x,n.y);
+    const r = n.r*Math.max(0.55,zoom)+3;
+    if ((sx-x)**2+(sy-y)**2 <= r*r) return n;
+  }
+  return null;
+}
+
+canvas.addEventListener('mousedown', e=>{
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX-rect.left, sy=e.clientY-rect.top;
+  const n = nodeAt(sx,sy);
+  moved=false;
+  if (n){ dragNode=n; n.fixed=true; }
+  else { dragging=true; canvas.classList.add('dragging'); }
+  dragStart = {x:e.clientX, y:e.clientY, camX, camY};
+});
+window.addEventListener('mousemove', e=>{
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX-rect.left, sy=e.clientY-rect.top;
+  if (dragNode){
+    moved=true;
+    const [wx,wy] = screenToWorld(sx,sy);
+    dragNode.x=wx; dragNode.y=wy; dragNode.vx=0; dragNode.vy=0;
+  } else if (dragging){
+    moved=true;
+    camX = dragStart.camX - (e.clientX-dragStart.x)/zoom;
+    camY = dragStart.camY - (e.clientY-dragStart.y)/zoom;
+  } else {
+    const n = nodeAt(sx,sy);
+    showTooltip(n, e.clientX, e.clientY);
+  }
+});
+window.addEventListener('mouseup', e=>{
+  const rect = canvas.getBoundingClientRect();
+  const sx = e.clientX-rect.left, sy=e.clientY-rect.top;
+  if (dragNode){
+    if (!moved) openPanel(dragNode);
+    dragNode.fixed=false; dragNode=null;
+  }
+  dragging=false; canvas.classList.remove('dragging');
+});
+canvas.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const sx=e.clientX-rect.left, sy=e.clientY-rect.top;
+  const [wx,wy] = screenToWorld(sx,sy);
+  zoom *= (e.deltaY<0 ? 1.08 : 0.93);
+  zoom = Math.max(0.18, Math.min(2.4, zoom));
+  const [nx,ny] = screenToWorld(sx,sy);
+  camX += (wx-nx); camY += (wy-ny);
+}, {passive:false});
+
+document.getElementById('zoomIn').onclick = ()=>{ zoom=Math.min(2.4,zoom*1.2); };
+document.getElementById('zoomOut').onclick = ()=>{ zoom=Math.max(0.18,zoom*0.83); };
+document.getElementById('zoomReset').onclick = ()=>{ zoom=0.62; camX=0; camY=0; };
+
+const tooltip = document.getElementById('tooltip');
+function showTooltip(n, cx, cy){
+  if (!n){ tooltip.style.display='none'; return; }
+  let title='', meta='';
+  if (n.type==='case'){ title=n.data.no; meta=n.data.level+' · '+n.data.court+' · '+n.data.date; }
+  else if (n.type==='law'){ title=n.data.label; meta=n.data.full; }
+  else if (n.type==='evidence'){ title=(n.data.q==='strong'?'有利被告：':'不利被告：')+n.data.text; meta=''; }
+  else if (n.type==='refCase'){ title=n.data.no; meta=n.data.level; }
+  else if (n.type==='party'){ title=n.data.label; meta='涉及 '+n.data.cases.length+' 件案件（被告方）'; }
+  else if (n.type==='plaintiff'){ title=n.data.label; meta='涉及 '+n.data.cases.length+' 件案件（原告方）'; }
+  tooltip.innerHTML = '<div class="tt-title">'+title+'</div>'+(meta?'<div class="tt-meta">'+meta+'</div>':'');
+  tooltip.style.left = (cx+14)+'px'; tooltip.style.top=(cy+14)+'px';
+  tooltip.style.display='block';
+}
+
+/* ============================= 詳細面板 ============================= */
+
+const panel = document.getElementById('panel');
+const panelBody = document.getElementById('panelBody');
+document.getElementById('panelClose').onclick = ()=> panel.classList.remove('open');
+
+function badgeClass(status){ return status==='good'?'good':status==='bad'?'bad':'mixed'; }
+function badgeText(status){ return status==='good'?'電視台／檢方獲支持':status==='bad'?'電視台／檢方未獲支持':'部分支持／理由變更結論不變'; }
+// 內容全部來自本檔內嵌之靜態資料（LAWS/CASES/LAW_RELATIONS），非外部或使用者輸入，故以此輔助函式集中設定面板內容
+function setHtml(el, html){ el.innerHTML = html; }
+function lawlinkColorFor(kind){
+  return kind==='trigger' ? '--law-trigger' : kind==='alt' ? '--law-alt' :
+         kind==='absorb' ? '--law-absorb' : kind==='lex' ? '--law-lex' : '--law-bridge';
+}
+
+function openPanel(n){
+  highlightId = n.id;
+  if (n.type==='case'){
+    const c = n.data;
+    const evHtml = (c.evidence||[]).map(ev=>
+      '<li><span class="ev-dot '+(ev.q==='strong'?'strong':'weak')+'"></span><span>'+
+      (ev.q==='strong'?'<b>有利被告：</b>':'<b>不利被告：</b>')+ev.text+'</span></li>'
+    ).join('') || '<li style="color:var(--ink-muted)">本案未特別標註逆轉關鍵證據</li>';
+    const lawHtml = (c.articles||[]).map(lid=>{
+      const l = LAWS.find(x=>x.id===lid);
+      return '<span class="law-chip" data-law="'+lid+'">'+l.label+'</span>';
+    }).join('') || '<span style="color:var(--ink-muted);font-size:12.5px">無標註實體法條</span>';
+    panelBody.innerHTML =
+      '<div class="p-kicker">'+FAMILIES[c.fam].label+' · '+c.level+'</div>'+
+      '<div class="p-title">'+c.no+'</div>'+
+      '<div class="p-meta">'+c.court+' · '+c.date+'</div>'+
+      '<div class="p-badge '+badgeClass(c.status)+'">'+badgeText(c.status)+'</div>'+
+      '<div class="p-section"><h3>事實摘要</h3><div class="p-body">'+c.fact+'</div></div>'+
+      '<div class="p-section"><h3>判決結果</h3><div class="p-body">'+c.verdict+'</div></div>'+
+      '<div class="p-section"><h3>關鍵證據優劣點</h3><ul class="ev-list">'+evHtml+'</ul></div>'+
+      '<div class="p-section"><h3>引用法條</h3><div class="law-list">'+lawHtml+'</div></div>'+
+      '<a class="p-link" href="'+c.url+'" target="_blank" rel="noopener">查看判決全文 ↗</a>';
+    panelBody.querySelectorAll('.law-chip').forEach(el=>{
+      el.onclick = ()=> openPanel(nodeById[el.dataset.law]);
+    });
+  } else if (n.type==='law'){
+    const l = n.data;
+    const relatedCases = CASES.filter(c=>(c.articles||[]).includes(l.id));
+    const rows = relatedCases.map(c=>
+      '<div class="p-case-row" data-case="'+c.id+'"><span class="dot" style="background:'+resolveVar(statusColor(c.status))+'"></span>'+c.no+'<span style="margin-left:auto;color:var(--ink-muted)">'+c.level+'</span></div>'
+    ).join('') || '<div style="color:var(--ink-muted);font-size:12.5px">無關聯案件</div>';
+    const relLabel = {trigger:'構成要件→效果', alt:'備位／擇一', absorb:'競合／吸收', lex:'特別法／普通法', bridge:'時效銜接'};
+    const relEdges = LAW_RELATIONS.filter(r=>r.a===l.id || r.b===l.id);
+    const relRows = relEdges.map(r=>{
+      const otherId = r.a===l.id ? r.b : r.a;
+      const other = LAWS.find(x=>x.id===otherId);
+      return '<div class="p-case-row" data-law="'+otherId+'">'+
+        '<span class="dot" style="background:'+resolveVar(lawlinkColorFor(r.kind))+'"></span>'+
+        '<span>'+other.label+'</span>'+
+        '<span style="margin-left:auto;color:var(--ink-muted);font-size:11px">'+relLabel[r.kind]+'</span>'+
+        '</div>'+
+        '<div style="font-size:11.5px;color:var(--ink-muted);margin:-2px 0 6px 17px;line-height:1.5;">'+r.label+'</div>';
+    }).join('') || '<div style="color:var(--ink-muted);font-size:12.5px">與其他法條無標註關聯</div>';
+    setHtml(panelBody,
+      '<div class="p-kicker">法條節點</div>'+
+      '<div class="p-title">'+l.label+'</div>'+
+      '<div class="p-section"><h3>條文重點</h3><div class="p-body">'+l.full+'</div></div>'+
+      '<div class="p-section"><h3>與其他法條之關係（'+relEdges.length+'）</h3><div class="p-cases">'+relRows+'</div></div>'+
+      '<div class="p-section"><h3>引用此條之案件（'+relatedCases.length+'）</h3><div class="p-cases">'+rows+'</div></div>'
+    );
+    panelBody.querySelectorAll('.p-case-row[data-case]').forEach(el=>{
+      el.onclick = ()=> openPanel(nodeById[el.dataset.case]);
+    });
+    panelBody.querySelectorAll('.p-case-row[data-law]').forEach(el=>{
+      el.onclick = ()=> openPanel(nodeById[el.dataset.law]);
+    });
+  } else if (n.type==='evidence'){
+    openPanel(nodeById[n.data.caseId]);
+    return;
+  } else if (n.type==='refCase'){
+    const r = n.data;
+    setHtml(panelBody,
+      '<div class="p-kicker">'+FAMILIES[r.fam].label+' · 參考節點（未收錄全文）</div>'+
+      '<div class="p-title">'+r.no+'</div>'+
+      '<div class="p-meta">'+r.level+'</div>'+
+      '<div class="p-section"><h3>說明</h3><div class="p-body">'+r.note+'</div></div>'
+    );
+  } else if (n.type==='party'){
+    const p = n.data;
+    const rows = p.cases.map(cid=>{
+      const c = nodeById[cid].data;
+      return '<div class="p-case-row" data-case="'+cid+'"><span class="dot" style="background:'+resolveVar(statusColor(c.status))+'"></span>'+c.no+'<span style="margin-left:auto;color:var(--ink-muted)">'+c.level+'</span></div>';
+    }).join('');
+    const famSet = [...new Set(p.cases.map(cid=> familyOf(cid)))];
+    const famNote = famSet.length>1
+      ? '<div class="p-body" style="color:var(--party);font-weight:600;">此被告橫跨 '+famSet.length+' 個案件家族（'+famSet.map(f=>FAMILIES[f].label).join('、')+'），是連結不同訴訟脈絡的關鍵人／公司。</div>'
+      : '<div class="p-body">此被告僅出現於單一案件家族內。</div>';
+    setHtml(panelBody,
+      '<div class="p-kicker">被告方節點</div>'+
+      '<div class="p-title">'+p.label+'</div>'+
+      '<div class="p-section"><h3>跨案件關聯</h3>'+famNote+'</div>'+
+      '<div class="p-section"><h3>涉及案件（'+p.cases.length+'）</h3><div class="p-cases">'+rows+'</div></div>'
+    );
+    panelBody.querySelectorAll('.p-case-row[data-case]').forEach(el=>{
+      el.onclick = ()=> openPanel(nodeById[el.dataset.case]);
+    });
+  } else if (n.type==='plaintiff'){
+    const q = n.data;
+    const rows = q.cases.map(cid=>{
+      const c = nodeById[cid].data;
+      return '<div class="p-case-row" data-case="'+cid+'"><span class="dot" style="background:'+resolveVar(statusColor(c.status))+'"></span>'+c.no+'<span style="margin-left:auto;color:var(--ink-muted)">'+c.level+'</span></div>';
+    }).join('');
+    setHtml(panelBody,
+      '<div class="p-kicker">原告方節點</div>'+
+      '<div class="p-title">'+q.label+'</div>'+
+      '<div class="p-section"><h3>涉及案件（'+q.cases.length+'）</h3><div class="p-cases">'+rows+'</div></div>'
+    );
+    panelBody.querySelectorAll('.p-case-row[data-case]').forEach(el=>{
+      el.onclick = ()=> openPanel(nodeById[el.dataset.case]);
+    });
+  }
+  panel.classList.add('open');
+}
+
+/* ============================= 篩選與家族聚焦 ============================= */
+
+document.getElementById('fLaw').addEventListener('change', e=> showLaw = e.target.checked);
+document.getElementById('fEvidence').addEventListener('change', e=> showEvidence = e.target.checked);
+document.getElementById('fLawLink').addEventListener('change', e=> showLawLink = e.target.checked);
+document.getElementById('fParty').addEventListener('change', e=> showParty = e.target.checked);
+document.getElementById('fPlaintiff').addEventListener('change', e=> showPlaintiff = e.target.checked);
+
+const famChips = document.getElementById('famChips');
+Object.entries(FAMILIES).forEach(([key,f])=>{
+  const chip = document.createElement('div');
+  chip.className='fam-chip';
+  chip.innerHTML = '<span class="dot" style="background:'+f.color+'"></span>'+f.label;
+  chip.onclick = ()=>{
+    if (activeFamilies.has(key)){ activeFamilies.delete(key); chip.classList.remove('active'); }
+    else { activeFamilies.add(key); chip.classList.add('active'); }
+  };
+  famChips.appendChild(chip);
+});
+
+document.getElementById('searchInput').addEventListener('keydown', e=>{
+  if (e.key!=='Enter') return;
+  const q = e.target.value.trim().toLowerCase();
+  if (!q) return;
+  const found = CASES.find(c=> c.no.toLowerCase().includes(q) || FAMILIES[c.fam].label.toLowerCase().includes(q) || c.fact.toLowerCase().includes(q));
+  if (found){
+    const n = nodeById[found.id];
+    camX = n.x; camY = n.y; zoom = 1.1;
+    highlightId = n.id;
+    openPanel(n);
+  }
+});
+
+document.getElementById('hdrCount').textContent =
+  nodes.filter(n=>n.type==='case').length+' 案件 · '+
+  nodes.filter(n=>n.type==='law').length+' 法條 · '+
+  nodes.filter(n=>n.type==='evidence').length+' 證據點 · '+
+  LAW_RELATIONS.length+' 條法條關聯 · '+
+  nodes.filter(n=>n.type==='party').length+' 被告方 · '+
+  nodes.filter(n=>n.type==='plaintiff').length+' 原告方 · '+
+  (CRIM_BASIS_EDGES.length+EVID_REF_EDGES.length)+' 案件間引用關聯';
+
+/* ============================= 啟動 ============================= */
+
+resize();
+window.addEventListener('resize', resize);
+for (let i=0;i<260;i++) step(); // 預跑讓版面穩定
+loop();
+</script>
+
+</body></html>
